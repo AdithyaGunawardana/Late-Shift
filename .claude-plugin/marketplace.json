@@ -1,0 +1,14 @@
+{
+  "name": "late-shift",
+  "description": "Late-Shift: unattended Claude Code runs planned around a deadline and the 5-hour usage limit.",
+  "owner": {
+    "name": "AdithyaGunawardana"
+  },
+  "plugins": [
+    {
+      "name": "late-shift",
+      "source": "./",
+      "description": "Plan and run unattended Claude Code work against a deadline, a task list, and the 5-hour usage limit."
+    }
+  ]
+}
