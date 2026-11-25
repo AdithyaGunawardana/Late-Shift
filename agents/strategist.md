@@ -1,6 +1,6 @@
 ---
 name: strategist
-description: Late-Shift planner. Builds or revises the agenda for an unattended run: which tasks fit the time and usage limit, in what order, on which model, and the effective deadline. Use at kickoff and on a replan trigger (deadline or policy change, usage forecast, estimate drift, a task failing twice, agenda exhausted). Does no task work.
+description: "Late-Shift planner. Builds or revises the agenda for an unattended run: which tasks fit the time and usage limit, in what order, on which model, and the effective deadline. Use at kickoff and on a replan trigger (deadline or policy change, usage forecast, estimate drift, a task failing twice, agenda exhausted). Does no task work."
 model: opus
 tools: Read, Write, Edit, Glob, Grep, Bash, PowerShell, Skill
 ---
