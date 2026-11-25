@@ -84,6 +84,23 @@ test("full loop: start, plan, next, mark, deadline change, stop, usage forecast"
   assert.match(readFileSync(join(runDir, "log.md"), "utf8"), /MARK T1 -> done/);
 });
 
+test("set changes a control setting and rejects bad values", () => {
+  const root = mkdtempSync(join(tmpdir(), "ls-set-"));
+  cli(root, ["start", "--deadline", "+2h"], new Date(2026, 10, 25, 22, 0));
+  assert.equal(cli(root, ["set", "limit-policy", "pause-resume"]).out, "limit-policy: pause-resume");
+  assert.equal(cli(root, ["set", "notify", "no"]).code, 0);
+  const text = readFileSync(join(root, ".late-shift", "control.md"), "utf8");
+  assert.match(text, /limit-policy: pause-resume/);
+  assert.match(text, /notify: no/);
+  assert.match(text, /deadline: 2026-11-26 00:00/); // untouched
+  let r = cli(root, ["set", "limit-policy", "yolo"]);
+  assert.equal(r.code, 2);
+  assert.match(r.err, /must be one of/);
+  r = cli(root, ["set", "deadline", "5pm"]);
+  assert.equal(r.code, 2);
+  assert.match(r.err, /late-shift deadline/);
+});
+
 test("errors are readable and use exit codes", () => {
   const root = mkdtempSync(join(tmpdir(), "ls-err-"));
   mkdirSync(join(root, ".late-shift"), { recursive: true });
