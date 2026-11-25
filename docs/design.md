@@ -41,7 +41,7 @@ Every run has a **task scope** and a **stop condition**:
 
 ```
 Dispatcher  (main session; the user's model)   heartbeat, control file, triggers, spawns strategist + manager
- ├─ Strategist  (Opus; rare)                     WHAT / order / models / parallelism / effective deadline → agenda.md
+ ├─ Strategist  (Opus; rare)                     WHAT / order / models / parallelism / effective deadline → agenda.json
  └─ Manager     (Haiku; once per cycle)          picks next task(s), writes briefs, spawns workers, verifies, records
      └─ Worker(s)  (model set per task in agenda) one brief each, end to end
 ```
@@ -62,7 +62,7 @@ Dispatcher  (main session; the user's model)   heartbeat, control file, triggers
 
 ### Strategist (new; top of the hierarchy)
 
-- **Owns:** `agenda.md`. That covers task selection and order, dependencies, the model and effort per task, the
+- **Owns:** `agenda.json` (machine-readable, so the CLI can read it without parsing prose). That covers task selection and order, dependencies, the model and effort per task, the
   manager's model, maximum parallel workers, the effective deadline, the planned stop or pause time, and the
   last task start time.
 - **Inputs:** the profile, the backlog, the night's goal or task list, `calibration.json`, `usage.json`,
@@ -203,7 +203,7 @@ or escalates the model (§8).
 | `.late-shift/backlog.md` | no | Persistent tasks across runs |
 | `.late-shift/control.md` | no | Live settings (§6) |
 | `.late-shift/usage.json` | no | Rate-limit samples from the status line |
-| `.late-shift/runs/<date-time>/` | no | `agenda.md`, `state.json`, `log.md`, `proposed.md`, `briefs/`, `results/`, `scratch/<ID>/` |
+| `.late-shift/runs/<date-time>/` | no | `agenda.json` (strategist), `state.json` (CLI: status, times, attempts), `log.md`, `proposed.md`, `briefs/`, `results/`, `scratch/<ID>/` |
 | `LATE_SHIFT_REPORT.md` | no | Morning report |
 
 **Projects without git:** use a shadow repo, `git --git-dir=.late-shift/shadow.git --work-tree=.`, so the same
@@ -258,7 +258,14 @@ late-shift/                      (this repo = plugin + marketplace)
 3. Does a nested worker spawned by a Haiku manager correctly get the per-invocation `model` override?
 4. How do usage-limit errors surface inside a nested agent, and does the manager see them in a way it can handle?
 
-**Still open for design:**
-- How the bootstrap interview is phrased, and the minimum profile fields.
-- How task bundling works (when the strategist merges small tasks into one brief).
-- Worktree isolation details for parallel workers (deferred to v2).
+**Settled (2026-11-25):**
+
+1. **Bootstrap interview.** At most about six questions; everything else is read from the repo and confirmed.
+   - Asked: the verify command, what agents must never do, where tasks come from, which tracking files to update.
+   - Detected, then confirmed: protected and integration branches, commit style, and the git rules from the
+     project docs (for example `package.json` scripts, a `CLAUDE.md`, `docs/git-workflow.md`).
+2. **Task bundling.** The strategist bundles tasks only when each is estimated under 20 minutes and they touch
+   the same area. A bundle is capped at about 60 minutes and gets one brief with a checklist. The worker reports
+   each item separately, so one failed item does not hide the finished ones.
+3. **Parallel workers.** Version 1 runs one worker at a time. The agenda keeps a `max_parallel: 1` field, so
+   adding worktree-isolated workers later does not change the format.
