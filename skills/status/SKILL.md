@@ -1,6 +1,6 @@
 ---
 name: status
-description: Show the state of the current Late-Shift run: time left, plan version, task statuses and the usage forecast.
+description: "Show the state of the current Late-Shift run: time left, plan version, task statuses and the usage forecast."
 disable-model-invocation: true
 ---
 
