@@ -136,4 +136,4 @@ The git workflow is in [docs/git-workflow.md](docs/git-workflow.md).
 
 ## License
 
-See the `LICENSE` file once one is added.
+MIT. See [LICENSE](LICENSE).
