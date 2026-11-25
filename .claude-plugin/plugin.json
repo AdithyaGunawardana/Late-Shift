@@ -1,6 +1,7 @@
 {
   "name": "late-shift",
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Plan and run unattended Claude Code work against a deadline, a task list, and the 5-hour usage limit, using a strategist, a manager and workers.",
   "author": {
     "name": "AdithyaGunawardana"
