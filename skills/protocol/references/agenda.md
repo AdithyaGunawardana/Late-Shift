@@ -27,6 +27,7 @@ tasks. Keep ids stable so finished tasks keep their state.
       "effort": "medium",
       "playbook": "code",
       "depends_on": [],
+      "base_branch": null,
       "goal": "Uploads retry 3 times with backoff on 5xx.",
       "done_when": ["unit tests for retry pass", "npm test passes"],
       "inputs": ["src/upload.js", "docs/errors.md"],
@@ -49,6 +50,7 @@ tasks. Keep ids stable so finished tasks keep their state.
 | `manager.model` | `haiku` unless the project profile says otherwise |
 | `tasks[].model` | `haiku`, `sonnet` or `opus`; required, the manager passes it when spawning the worker |
 | `tasks[].effort` | Optional `low`, `medium`, `high`; leave unset unless a task clearly needs more or less |
+| `tasks[].base_branch` | Branch to start from. `null` = the profile's integration branch. See "Stacked branches" |
 | `tasks[].playbook` | `code`, `research`, `data` or `writing` |
 | `tasks[].goal`, `done_when`, `inputs`, `notes`, `skills` | Become the brief. `done_when` must be observable. `skills` names project skills the worker should load |
 | `tasks[].bundle` | Sub-items of a bundled task: `[{"title": "...", "done_when": ["..."]}]` |
@@ -86,7 +88,14 @@ tokens. Everything else stays in `backlog.md`.
 - Discovered tasks (follow-ups the workers propose): with `discovered-tasks: add`, plan them like other tasks;
   with `propose`, leave them in `proposed.md` for the report.
 
-**Only tasks that can finish without the user:** no installs, no decisions only the user can make, nothing the
+**Stacked branches:** when finished work stays on its own branch (`leave-branch`), a task that needs another
+task's code (it depends on it, or the verify command can only pass with it) must set `base_branch` to that task's
+branch and list it in `depends_on`. Name the branches in `notes` so both briefs agree.
+
+**Achievable done-when:** every item must be able to pass on the task's own branch. If the verify command already
+fails on the base, write "no new failures compared with <base>" instead of "tests pass".
+
+**Only tasks that can finish without the user:** no installs (unless the kickoff already ran them), no decisions only the user can make, nothing the
 profile lists as forbidden or known-denied. If a task needs one, leave it out and say why in the log.
 
 ## Models

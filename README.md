@@ -5,7 +5,8 @@ Plan and run unattended Claude Code work while you are away or asleep, against a
 
 Tell it "work on the backlog until 7am" or "do these five tasks before 5pm". A **strategist** works out what fits
 in the time you have left, picks a model for each task, and writes the plan. A **manager** hands tasks to
-**workers** one at a time and checks every result before trusting it. In the morning you get a short report of
+**workers** one at a time and checks every result before trusting it (including running your tests on the task
+branch in a temporary worktree). In the morning you get a short report of
 what was done, what is blocked, and what needs a decision.
 
 > **Status: early version (0.1).** The CLI is tested; the agents have been validated but not yet run end to end for
@@ -117,6 +118,8 @@ what was verified about Claude Code itself.
 
 ## Limits to know about
 
+- Approving something in chat does not grant a tool permission. Anything that would prompt (an install, a
+  download) is run or allowed during kickoff, or the task is dropped.
 - Usage numbers are whole percents and the forecast is a straight-line estimate. It keeps a safety margin
   (`limit-margin`, default 5%), but a sudden burst can still reach the limit early.
 - What a worker sees when the limit hits has not been observed yet. The agents log the exact text so it can be
@@ -128,7 +131,7 @@ what was verified about Claude Code itself.
 ## Development
 
 ```text
-npm test                 # 51 tests: CLI, scheduling, forecast, plugin file checks
+npm test                 # CLI, scheduling, forecast, verify, plugin file checks
 claude plugin validate . # check the manifest, skills and agents
 ```
 

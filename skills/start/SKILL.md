@@ -23,6 +23,11 @@ The user's request: $ARGUMENTS
 1. **Profile.** If `.claude/late-shift.md` exists, read it. If not, run the bootstrap interview from
    `${CLAUDE_PLUGIN_ROOT}/skills/protocol/references/profile.md` and write it.
 2. **Pre-flight.** Find problems now, while the user can fix them:
+   - **Actions that need permission.** Read the tasks and spot anything that installs, downloads, changes config or
+     is likely to prompt. A "yes" in chat does **not** grant a tool permission: an agent running later can still be
+     denied. For each such action, ask the user to choose, and settle it now: (a) you run it now, in this session,
+     so they can answer the permission prompt; (b) they add a permission rule to `.claude/settings.local.json`;
+     (c) drop that task from the run. Never leave it for a worker.
    - Run the profile's verify command once, and `git status`. A permission denial here is exactly what would
      stall the night; report it and ask how to proceed.
    - Usage data: look for `.late-shift/usage.json` written in the last few minutes. If it is missing, the status
@@ -46,9 +51,14 @@ The user's request: $ARGUMENTS
    `TRIGGER: kickoff`, the user's request, the mode and the run folder (printed by `start`). Show the user its
    FEASIBILITY line, the draft task list and any NOTES. If tasks will not fit, say which, and offer: reorder,
    cut, extend the deadline, or go as is.
-7. **Confirm.** Ask "Start the run?" (start / change something / cancel). On a change, apply it (for a new deadline,
-   `late-shift deadline <time>`) and re-run the strategist with `TRIGGER: kickoff-adjusted`. Start only after an
-   explicit yes. From here on, ask nothing.
+7. **Confirm.** Immediately after showing the plan, ask with **`AskUserQuestion`** (a dialog the user cannot miss,
+   never a question at the end of a message): "Nothing runs until you choose. Start the run? <n> min remain until
+   <deadline>." Options: "Start now" (recommended), "Change something", "Cancel". If the time left is much shorter
+   than the plan, say so in the question and add the option "Extend the deadline". On a change, apply it (for a new
+   deadline, `late-shift deadline <time>`) and re-run the strategist with `TRIGGER: kickoff-adjusted`. Start only
+   after an explicit choice to start. From here on, ask nothing.
+
+The strategist runs `validate` and `replan-done` itself; do not run them for it.
 
 ## The loop
 
@@ -77,9 +87,18 @@ Keep a note of whether a manager cycle is running. Then repeat:
 
 Keep your own context small: do not read result files or briefs; the blocks you receive are enough.
 
+## Resuming a finished or blocked run
+
+If the user comes back and says they unblocked something ("I installed it, continue T3"):
+1. Check that the blocker is really gone (look, do not install anything yourself unless they ask).
+2. If the deadline has passed, ask for the new one, then `late-shift deadline <time>`.
+3. `late-shift mark <ID> queued --note "<what the user did>"` (this reopens the run).
+4. Spawn the strategist with `TRIGGER: user unblocked <ID>: <what changed>`, then recreate the heartbeat and
+   continue the loop.
+
 ## Finish
 
-1. If `notify` is `yes` (`late-shift status --json` shows control; or read `.late-shift/control.md`): load
+1. If `notify` is `yes` (`late-shift status --json`): load
    `PushNotification` with ToolSearch and send one short message: how the run ended, the counts, and that the report
    is `LATE_SHIFT_REPORT.md`. Keep it free of project details.
 2. Delete the heartbeat (`CronDelete`).
