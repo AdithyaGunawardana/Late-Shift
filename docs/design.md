@@ -111,13 +111,14 @@ Dispatcher  (main session; the user's model)   heartbeat, control file, triggers
    shows up now, while the user can still fix it.
 4. **Feasibility.** The strategist drafts the agenda and presents it, for example: "These 5 need ~4h, ~3h is
    left (deadline or limit). Tasks 4–5 likely won't fit."
-5. **Policy gate.** Ask the user, and record the answers in `control.md`:
-   - **Discovered tasks:** add them to this run, or only propose them for the morning (default)?
-   - **If not everything fits:** follow the user's order, or get as many tasks done as possible?
-   - **Limit policy:** `stop-before-limit` / `pause-resume` / `stop-on-limit`.
-   - **Push notification** on an early stop or wrap-up: yes or no.
-6. **Confirm.** The run starts only after an explicit "go". From then on, no questions are asked. Anything that
-   needs the user goes into the report.
+5. **Run settings.** Limit policy, fit priority, push notification and, for open-ended runs only, whether
+   discovered tasks may run.
+   - First run in a project: always asked.
+   - Later runs: the settings the user last confirmed are reused. Nothing is asked separately.
+6. **Start dialog.** One dialog shows the time left and the settings, and asks permission to start with them.
+   The user can start, change the settings, change the deadline or tasks, or cancel. Starting remembers the
+   settings (`.late-shift/settings.json`). From then on, no questions are asked. Anything that needs the user goes
+   into the report.
 
 ## 5. Usage-limit planning
 

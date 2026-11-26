@@ -123,3 +123,21 @@ manager runs were more than half of that. The manager is now self-contained (no 
 cycle) and writes the report in its last cycle. This needs measuring again.
 
 **Still not observed:** what a nested agent sees at a usage limit.
+
+## Second dry run (2026-11-27)
+
+Same toy project. All five items were done 21 minutes before the deadline.
+
+- The verification gate ran and passed on all four tasks.
+- The permission-gated install was handled at kickoff.
+- Usage went from 11% to 17% of the 5h window (first run: 3% to 12%). About 3 million input tokens (mostly cached)
+  across 12 agent runs; the manager's share fell from over half to about 38%.
+
+| Problem | Fix |
+|---|---|
+| Three dialogs before the start | Settings are asked on the first run, then reused with one start dialog |
+| First estimates far too high, so listed tasks were left out of the plan | Agent-minute estimate guide; a fixed list is always planned in full |
+| A drift re-plan with nothing left to change | Skipped when no work remains, or when a fixed list runs fast |
+| "Add discovered tasks" offered for a fixed list, which never takes them | Asked only for open-ended runs |
+| Report lacked the start time and gave the wrong mode | `status --json` provides both |
+| A brief gave the hard stop in UTC and the worker thought it had passed | `next --json` provides local times |
