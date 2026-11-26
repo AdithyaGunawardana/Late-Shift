@@ -24,8 +24,8 @@ Rewrite the file so the summary comes first. Keep it skimmable: one line per ite
 # Late-Shift report: <run id>
 
 ## Summary
-- Window: <start> to <end> (deadline <deadline>; effective deadline <effective>)
-- Mode: <deadline | tasks | both>. Ended because: <deadline | all tasks done | usage limit | stop requested>
+- Window: <started> to <end> (deadline <deadline>; effective deadline <effective>); `started` is in `status --json`
+- Mode: <`mode` from `status --json`, copied exactly>. Ended because: <deadline | all tasks done | usage limit | stop requested>
 - Tasks: <n done> done, <n partial> partial, <n blocked> blocked, <n not started> not started
 - Usage: <usage_start.pct>% to <usage_now.pct>% of the 5h window (from `status --json`; "not recorded" only if
   absent). Paused: <minutes> min

@@ -69,9 +69,10 @@ claude --plugin-dir /path/to/Late-Shift
 ```
 
 The first time in a project, Late-Shift asks a few questions and writes `.claude/late-shift.md` (how to verify
-work, what agents must never do, your git rules). Then it asks how to handle the usage limit, whether newly
-discovered tasks may run tonight or only be proposed, and what to do if not everything fits. It shows the plan and
-waits for your "go".
+work, what agents must never do, your git rules), then asks for your run settings: how to handle the usage limit,
+what to do if not everything fits, notifications, and (for open-ended runs) whether newly discovered tasks may run.
+It shows the plan and waits for you to start it. Later runs ask only once: whether to start with last time's
+settings, or change them.
 
 ### Run modes
 

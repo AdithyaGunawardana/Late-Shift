@@ -68,15 +68,25 @@ results of finished tasks, and `runs/<id>/proposed.md`.
 - decision `pause`: set `pause_at` and `resume_at` from the forecast. Work stops before `pause_at`.
 - no deadline (task list only): plan all tasks; use policy `pause-resume`.
 
-**Sizing:** 20 to 90 minutes per task. Each task must be finishable and verifiable inside its estimate.
+**Sizing:** up to 90 minutes per task. Each task must be finishable and verifiable inside its estimate.
 - Bundle tasks that are each under 20 minutes, touch the same area, and total at most 60 minutes into one task
   with `bundle` items and one checklist. The worker reports each item separately.
 - Split any task over 90 minutes.
 
-**Estimates:** if finished tasks exist (replan), scale the remaining estimates by
-`sum(active_min) / sum(est_min)` of the done tasks. Estimates from the first plan are guesses; say so in the log.
+**Estimates are agent minutes, not human hours.** An agent works far faster than a person, and first plans have
+overestimated by 3 to 30 times. Start from:
 
-**Queue size:** at most 1.5 times the minutes available. A queue far longer than the night only costs planning
+| Task | est_min |
+|---|---|
+| a few lines in one or two files, clear done-when | 3 to 5 |
+| a small feature or script with tests | 8 to 15 |
+| a change across several files, or routine research | 15 to 30 |
+| unclear problem, debugging, deep analysis | 30 to 60 |
+
+If finished tasks exist (replan), scale the remaining estimates by `sum(active_min) / sum(est_min)` of the done
+tasks, but not below 3 minutes. First-plan estimates are guesses; say so in the log.
+
+**Queue size (`deadline` mode only):** at most 1.5 times the minutes available. A queue far longer than the night only costs planning
 tokens. Everything else stays in `backlog.md`.
 
 **Order:** dependencies first, then work that unblocks other work, then priority. In `tasks` mode with
@@ -84,8 +94,10 @@ tokens. Everything else stays in `backlog.md`.
 
 **Scope:**
 - `deadline` mode: user's goal first, then the profile's task source and backlog.
-- `tasks` and `both` modes: only the user's list. Anything else goes to `proposed.md`, never the agenda.
-- Discovered tasks (follow-ups the workers propose): with `discovered-tasks: add`, plan them like other tasks;
+- `tasks` and `both` modes: **every task on the user's list goes into the agenda**, even if the estimates say it
+  will not fit; never leave a listed task out. The CLI stops when time runs out. Say in FEASIBILITY which may not
+  finish. Nothing else is added: follow-ups go to `proposed.md` whatever `discovered-tasks` says.
+- Discovered tasks (follow-ups the workers propose), `deadline` mode only: with `discovered-tasks: add`, plan them like other tasks;
   with `propose`, leave them in `proposed.md` for the report.
 
 **Stacked branches:** when finished work stays on its own branch (`leave-branch`), a task that needs another
