@@ -95,3 +95,31 @@ status line.
 API response. In the design, every dispatcher wake-up (cycle notification or heartbeat) makes an API call. So
 the reading is at most one heartbeat old (~20–30 min), which is fine for forecasting. Test 2 checks whether it
 also moves while nested agents are working.
+
+## First end-to-end dry run (2026-11-25)
+
+A five-task toy project, run from the terminal CLI with `--plugin-dir`.
+
+**Confirmed:**
+- `${CLAUDE_PLUGIN_ROOT}` is substituted inside agent bodies (the agents ran the CLI).
+- Plugin agents resolve as `late-shift:strategist`, `late-shift:manager` and `late-shift:worker`.
+- The per-call model was honored at every level (opus, haiku, sonnet).
+- A denied action was logged as a blocker and not retried or worked around.
+- Status-line usage samples were recorded throughout (3% to 12% of the 5h window).
+
+**Problems found, and fixed:**
+
+| Problem | Fix |
+|---|---|
+| The start confirmation was plain text at the end of a long message and was missed for 18 minutes | Ask with `AskUserQuestion` |
+| An install approved in chat was still denied to the worker | Run permission-gated actions during kickoff, add a rule, or drop the task |
+| The manager skipped verification on every task, because the kickoff's own files made the tree dirty | `late-shift verify` runs the command in a temporary worktree |
+| PowerShell wrote `agenda.json` with a byte-order mark and the CLI could not parse it | The CLI strips it; agents write files with the Write tool |
+| A partial task was retried although its cause was in the base branch | `blocked` for causes a retry cannot fix; retries run after fresh tasks; stacked `base_branch` |
+| The report said the starting usage was not recorded | `start` records it |
+
+**Overhead:** about 4.2 million input tokens (mostly cached) across 14 agent runs for three small tasks. The seven
+manager runs were more than half of that. The manager is now self-contained (no skill or reference files per
+cycle) and writes the report in its last cycle. This needs measuring again.
+
+**Still not observed:** what a nested agent sees at a usage limit.

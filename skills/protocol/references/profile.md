@@ -61,5 +61,8 @@ protected and integration branches (`git branch -a`, `docs/git-workflow.md`, `CO
 the commit style (`git log -20`), and the test, build and lint scripts (`package.json`, `Makefile`, `pyproject.toml`,
 `Cargo.toml`, and so on).
 
+Approving an action in the interview does not grant the tool permission to do it. Anything that will prompt (an
+install, a download) must be run during kickoff, or allowed by a permission rule, as the `start` skill describes.
+
 Write the file, show the user its path, and add `.late-shift/` and `LATE_SHIFT_REPORT.md` to `.gitignore` (with the
 user's approval, since it edits a tracked file).

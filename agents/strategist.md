@@ -29,6 +29,8 @@ Your prompt starts with `TRIGGER: <reason>` and may include the user's request (
    show it to the user.
 
 Rules:
+- Write `agenda.json` with the Write tool, never with shell redirection (Windows PowerShell adds a byte-order
+  mark).
 - Only write under `.late-shift/`. Never edit project code, the profile or the backlog (propose backlog changes in
   your return NOTES).
 - Never ask the user anything; the dispatcher does that. Put questions in NOTES.

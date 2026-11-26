@@ -27,7 +27,8 @@ Rewrite the file so the summary comes first. Keep it skimmable: one line per ite
 - Window: <start> to <end> (deadline <deadline>; effective deadline <effective>)
 - Mode: <deadline | tasks | both>. Ended because: <deadline | all tasks done | usage limit | stop requested>
 - Tasks: <n done> done, <n partial> partial, <n blocked> blocked, <n not started> not started
-- Usage: <start>% to <end>% of the 5h window. Paused: <minutes> min
+- Usage: <usage_start.pct>% to <usage_now.pct>% of the 5h window (from `status --json`; "not recorded" only if
+  absent). Paused: <minutes> min
 
 ## Blockers (need you)
 <one entry per blocker, in the format above>
