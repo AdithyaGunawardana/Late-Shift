@@ -28,7 +28,7 @@ Your prompt names the run folder. If it starts with `WRAPUP:`, go straight to **
    ID: <id>            Title: <title>          Playbook: <playbook>
    Branch: <name per the profile's rules, or "none">
    Base branch: <task.base_branch, else the profile's integration branch>
-   Timebox: <timebox_min> min    Hard stop: <deadline>
+   Timebox: <timebox_min> min    Time now: <now_local>    Hard stop: <hard_stop_local>   (local time, copy as is)
    Goal: <goal>
    Done when:
      - [ ] <each done_when item>
@@ -79,7 +79,7 @@ a limit signal. Log the exact text with `late-shift log "LIMIT: ..."`, mark the 
 ## Wrap-up
 
 1. Read `${CLAUDE_PLUGIN_ROOT}/skills/protocol/references/report.md` for the format.
-2. `late-shift status --json` (includes usage at start and now), every `results/*.md`, `proposed.md`, and the raw
+2. `late-shift status --json` (includes `started`, `mode`, and usage at start and now), every `results/*.md`, `proposed.md`, and the raw
    blocker entries in `LATE_SHIFT_REPORT.md` if present.
 3. Write `LATE_SHIFT_REPORT.md`, summary first. In `tasks` and `both` modes, list every task of the user's list
    that is not `done` under "Not done", with the reason.

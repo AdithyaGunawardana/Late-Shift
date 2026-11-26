@@ -38,9 +38,10 @@ protocol deliberately lacks. Agents treat it as binding.
 
 ## Defaults
 - Default deadline: <HH:MM or "ask">
-- Limit policy: stop-before-limit | pause-resume | stop-on-limit
-- Notify: yes | no
 ```
+
+Run settings (limit policy, notifications and so on) are not part of the profile. The CLI remembers what the user
+confirmed last time.
 
 `leave-branch` keeps finished work on its own branch for the user to review; `merge-local` merges the branch
 into the integration branch with the project's merge style. Default to `leave-branch` when unsure.

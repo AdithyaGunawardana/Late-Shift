@@ -1,6 +1,6 @@
 ---
 name: start
-description: Start an unattended Late-Shift run. Use when the user says to keep working while they are away, until a time, or on a list of tasks. Runs the kickoff (profile, pre-flight, policy questions, plan, confirmation) and then the dispatcher loop until the deadline or until the tasks are done.
+description: Start an unattended Late-Shift run. Use when the user says to keep working while they are away, until a time, or on a list of tasks. Runs the kickoff (profile, pre-flight, settings, plan, confirmation) and then the dispatcher loop until the deadline or until the tasks are done.
 argument-hint: "<what to do and until when, e.g. 'work on the backlog until 7am' or 'do these 3 tasks before 5pm: ...'>"
 disable-model-invocation: true
 ---
@@ -39,24 +39,37 @@ The user's request: $ARGUMENTS
      run from the terminal CLI, where the status line works.
 3. **Understand the request.** Work out the mode: a time only = `deadline`; a list only = `tasks`; a list plus a
    time = `both`. Resolve the deadline to a clock time. Ask if either is unclear.
-4. **Policy questions**, in one `AskUserQuestion` call:
-   - limit policy: `stop-before-limit` (recommended) / `pause-resume` / `stop-on-limit`
-   - discovered tasks: `propose` for the morning (recommended) / `add` to this run
-   - when not everything fits: `user-order` (recommended) / `max-done`
-   - push notification when the run ends or stops early: yes / no
-5. `late-shift start --deadline "<time>" --limit-policy <policy>`, then `late-shift set discovered-tasks <v>`,
-   `late-shift set fit-priority <v>`, `late-shift set notify <v>`. For a task list without a deadline, omit
-   `--deadline` and prefer `pause-resume`.
+4. **Settings.** Run `late-shift settings`.
+   - `NONE` (first run in this project): always ask, in one `AskUserQuestion` call:
+     - limit policy: `stop-before-limit` (recommended) / `pause-resume` / `stop-on-limit`
+     - when not everything fits: `user-order` (recommended) / `max-done`
+     - push notification when the run ends or stops early: yes / no
+     - discovered tasks, **only in `deadline` mode**: `propose` for the morning (recommended) / `add` to this
+       run. A fixed task list never takes extra tasks, so do not ask then.
+   - `SAVED`: ask nothing here. Use the saved settings, changed only by what the user's request says
+     ("notify me", "pause and resume"). The start dialog (step 7) asks permission to use them.
+5. `late-shift start --deadline "<time>"` (omit `--deadline` for a list with no deadline). It already applies the
+   saved settings. Then apply answers or request overrides with `late-shift set <key> <value>`
+   (`limit-policy`, `fit-priority`, `notify`, `discovered-tasks`). For a list with no deadline, prefer
+   `pause-resume` unless the user chose otherwise.
 6. **Plan.** Spawn the strategist (`subagent_type: "late-shift:strategist"`, `model: "opus"`) with
    `TRIGGER: kickoff`, the user's request, the mode and the run folder (printed by `start`). Show the user its
-   FEASIBILITY line, the draft task list and any NOTES. If tasks will not fit, say which, and offer: reorder,
-   cut, extend the deadline, or go as is.
-7. **Confirm.** Immediately after showing the plan, ask with **`AskUserQuestion`** (a dialog the user cannot miss,
-   never a question at the end of a message): "Nothing runs until you choose. Start the run? <n> min remain until
-   <deadline>." Options: "Start now" (recommended), "Change something", "Cancel". If the time left is much shorter
-   than the plan, say so in the question and add the option "Extend the deadline". On a change, apply it (for a new
-   deadline, `late-shift deadline <time>`) and re-run the strategist with `TRIGGER: kickoff-adjusted`. Start only
-   after an explicit choice to start. From here on, ask nothing.
+   FEASIBILITY line, the draft task list and any NOTES. If tasks may not fit, say which.
+7. **Start dialog.** Immediately after showing the plan, ask with **`AskUserQuestion`** (a dialog the user cannot
+   miss, never a question at the end of a message). One question that states the time left and the settings in
+   words, for example: "Nothing runs until you choose. 28 min until 01:00. Settings: stop before the usage limit;
+   keep my task order; no notification. Start?" With saved settings, begin "Use last run's settings?".
+   Options: "Start with these settings" (recommended), "Change settings", "Change deadline or tasks", "Cancel".
+   - "Change settings": ask the questions from step 4, apply them, re-plan if fit priority, limit policy or
+     discovered tasks changed, then show this dialog again.
+   - "Change deadline or tasks": apply it (`late-shift deadline <time>`), re-plan, show this dialog again.
+   - Re-planning means the strategist with `TRIGGER: kickoff-adjusted`.
+8. Only after the user chooses to start: run `late-shift confirm` (it remembers the settings for next time). From
+   here on, ask nothing.
+
+Use as few dialogs as possible: put questions that are needed at the same time into one `AskUserQuestion` call
+(up to four). A first run needs the setup (profile and permission-gated actions), the settings, and the start
+dialog. A later run normally needs only the start dialog.
 
 The strategist runs `validate` and `replan-done` itself; do not run them for it.
 
