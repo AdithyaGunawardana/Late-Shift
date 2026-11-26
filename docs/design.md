@@ -166,7 +166,9 @@ A change triggers a strategist replan. Each change is logged.
 
 A worker's "done" is a claim. The manager accepts it only after:
 1. Every done-when item is ticked with evidence (a path, a command and its output, a commit).
-2. The profile's verify command passes on the task branch (tests, build, lint).
+2. The profile's verify command passes on the task branch (tests, build, lint). `late-shift verify` runs it in a
+   temporary git worktree, so uncommitted files neither block nor affect it. A failure that also happens on the base
+   branch is reported as inconclusive rather than blamed on the task.
 3. The commit exists and the branch is merged as the profile says.
 4. For research and writing work, one cited piece of evidence is spot-checked.
 

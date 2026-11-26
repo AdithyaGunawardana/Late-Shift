@@ -101,7 +101,7 @@ test("a task that fails twice triggers a replan and is not retried", () => {
   applyMark(ctx.state, ctx.agenda, "A", "in-progress", at(0));
   applyMark(ctx.state, ctx.agenda, "A", "partial", at(30));
   assert.equal(ctx.state.replan.needed, false);
-  assert.equal(next(ctx, 31).task.id, "A"); // one retry is allowed
+  assert.equal(next(ctx, 31).task.id, "C"); // fresh work first; A may be retried once afterwards
   applyMark(ctx.state, ctx.agenda, "A", "in-progress", at(31));
   applyMark(ctx.state, ctx.agenda, "A", "partial", at(60));
   assert.equal(ctx.state.replan.needed, true);

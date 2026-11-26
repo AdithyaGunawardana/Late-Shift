@@ -12,6 +12,7 @@ Title: Add retry to the upload client
 Playbook: code            (code | research | data | writing)
 Model: sonnet             (informational; the manager already spawned you on it)
 Branch: feat/upload-retry (from the profile's naming rules; "none" for non-code work)
+Base branch: development   (the task's base_branch, else the profile's integration branch)
 Timebox: 45 min           (stop, record progress and return even if unfinished)
 Time now / hard stop: 23:10 / 02:10
 
