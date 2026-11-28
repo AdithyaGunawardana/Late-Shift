@@ -9,8 +9,8 @@ in the time you have left, picks a model for each task, and writes the plan. A *
 branch in a temporary worktree). In the morning you get a short report of
 what was done, what is blocked, and what needs a decision.
 
-> **Status: early version (0.1).** The CLI is tested; the agents have been validated but not yet run end to end for
-> long. Expect rough edges and read the report before trusting the work.
+> **Status: early version (0.1).** The CLI has automated tests, and the whole loop has run on small trial projects.
+> It has not yet done a long overnight run. Expect rough edges and read the report before trusting the work.
 
 ## How it works
 
@@ -54,8 +54,8 @@ Inside Claude Code:
 /plugin install late-shift@late-shift
 ```
 
-The marketplace is read from the repository's default branch, so this works once a release is on `main`. To try
-the development version, use a local checkout instead:
+The marketplace is read from `main`, which holds the latest release. To try the development version, use a local
+checkout instead:
 
 ```text
 claude --plugin-dir /path/to/Late-Shift
@@ -119,8 +119,8 @@ what was verified about Claude Code itself.
 
 ## Limits to know about
 
-- A push notification reaches your phone only when Remote Control is connected. Without it you see it in the
-  terminal.
+- A push notification reaches your phone only when Remote Control is connected and mobile push is enabled in
+  `/config`. Otherwise you see it in the terminal.
 - Approving something in chat does not grant a tool permission. Anything that would prompt (an install, a
   download) is run or allowed during kickoff, or the task is dropped.
 - Usage numbers are whole percents and the forecast is a straight-line estimate. It keeps a safety margin
