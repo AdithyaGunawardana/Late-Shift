@@ -153,3 +153,11 @@ settings. Both tasks were done and verified. Usage went from 6% to 9% for the tw
 | The notification did not reach the phone (no Remote Control) | Kickoff and README say so |
 | The profile hard-coded a model name for commit attribution | Each agent uses its own session's line |
 | In a short run the first heartbeat was due after the deadline | `heartbeat_minutes`: a third of the time left, 3 to 30 |
+
+## Fourth check (2026-11-28): release candidate
+
+Two tiny runs on a fresh project. Three dialogs on the first run, one on the second. The old report was archived and
+the root report belonged to the new run. Each commit credited the model that made it, the profile named no model, and
+the heartbeat was every 3 minutes. A Haiku worker miscounted failing tests (11 instead of 5); the dispatcher caught
+it, and the worker is now told to copy the runner's summary line. Push notifications also need mobile push enabled in
+`/config`.

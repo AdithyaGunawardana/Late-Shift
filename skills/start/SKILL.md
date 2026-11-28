@@ -44,7 +44,7 @@ The user's request: $ARGUMENTS
      - limit policy: `stop-before-limit` (recommended) / `pause-resume` / `stop-on-limit`
      - when not everything fits: `user-order` (recommended) / `max-done`
      - push notification when the run ends or stops early: yes / no. Say in the option that it reaches a phone
-       only when Remote Control is connected (`/remote-control`); otherwise it appears in the terminal only.
+       only when Remote Control is connected (`/remote-control`) and mobile push is enabled in `/config`; otherwise it appears in the terminal only.
      - discovered tasks, **only in `deadline` mode**: `propose` for the morning (recommended) / `add` to this
        run. A fixed task list never takes extra tasks, so do not ask then.
    - `SAVED`: ask nothing here. Use the saved settings, changed only by what the user's request says

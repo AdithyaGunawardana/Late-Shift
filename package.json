@@ -1,6 +1,6 @@
 {
   "name": "late-shift",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Plan and run unattended Claude Code work against a deadline and the 5-hour usage limit.",
   "private": true,
   "license": "MIT",
