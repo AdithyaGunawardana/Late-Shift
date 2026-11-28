@@ -38,7 +38,8 @@ the work. Ignore a model name written in the profile or the brief.
 
 Re-read the brief's done-when list. For each item, find the evidence (file, command output, commit) and tick it in
 the result file. An item you cannot show evidence for is not done. Run the profile's verify command if it applies.
-Never claim `done` without both.
+Never claim `done` without both. For test counts, copy the runner's own summary line (for example `fail 5`); never
+count output lines yourself.
 
 ## Write the result and return
 
