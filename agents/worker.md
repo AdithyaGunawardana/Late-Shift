@@ -31,6 +31,9 @@ node "${CLAUDE_PLUGIN_ROOT}/bin/late-shift.mjs" <command>
 4. Put temporary files in `runs/<id>/scratch/<ID>/` only.
 5. Update the profile's tracking files as the playbook says.
 
+**Commit attribution:** use the attribution line your own session gives you, because it names the model that did
+the work. Ignore a model name written in the profile or the brief.
+
 ## Before you return: the self-check
 
 Re-read the brief's done-when list. For each item, find the evidence (file, command output, commit) and tick it in

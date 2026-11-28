@@ -43,7 +43,8 @@ The user's request: $ARGUMENTS
    - `NONE` (first run in this project): always ask, in one `AskUserQuestion` call:
      - limit policy: `stop-before-limit` (recommended) / `pause-resume` / `stop-on-limit`
      - when not everything fits: `user-order` (recommended) / `max-done`
-     - push notification when the run ends or stops early: yes / no
+     - push notification when the run ends or stops early: yes / no. Say in the option that it reaches a phone
+       only when Remote Control is connected (`/remote-control`); otherwise it appears in the terminal only.
      - discovered tasks, **only in `deadline` mode**: `propose` for the morning (recommended) / `add` to this
        run. A fixed task list never takes extra tasks, so do not ask then.
    - `SAVED`: ask nothing here. Use the saved settings, changed only by what the user's request says
@@ -64,6 +65,7 @@ The user's request: $ARGUMENTS
      discovered tasks changed, then show this dialog again.
    - "Change deadline or tasks": apply it (`late-shift deadline <time>`), re-plan, show this dialog again.
    - Re-planning means the strategist with `TRIGGER: kickoff-adjusted`.
+   If notify is on, remind the user in the same dialog to connect Remote Control for a phone notification.
 8. Only after the user chooses to start: run `late-shift confirm` (it remembers the settings for next time). From
    here on, ask nothing.
 
@@ -75,9 +77,10 @@ The strategist runs `validate` and `replan-done` itself; do not run them for it.
 
 ## The loop
 
-First load `CronCreate` with ToolSearch and create the heartbeat: every 20 to 30 minutes, prompt
-"Late-Shift heartbeat: if no manager cycle is running, continue the loop". Tell the user the run has started and
-when it is due to end.
+First load `CronCreate` with ToolSearch and create the heartbeat with cron `*/N * * * *`, where N is
+`heartbeat_minutes` from `late-shift status --json` (short runs get a faster heartbeat), prompt
+"Late-Shift heartbeat: if no manager cycle is running, continue the loop". Recreate it if the deadline changes a lot.
+Tell the user the run has started and when it is due to end.
 
 Keep a note of whether a manager cycle is running. Then repeat:
 
@@ -115,4 +118,5 @@ If the user comes back and says they unblocked something ("I installed it, conti
    `PushNotification` with ToolSearch and send one short message: how the run ended, the counts, and that the report
    is `LATE_SHIFT_REPORT.md`. Keep it free of project details.
 2. Delete the heartbeat (`CronDelete`).
-3. Tell the user, in a few lines: why the run ended, what got done, what needs them, and the report path.
+3. Tell the user, in a few lines: why the run ended, what got done, what needs them, and the report path
+   (`report_path` from `status --json`).
