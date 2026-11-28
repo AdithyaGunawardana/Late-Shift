@@ -141,3 +141,15 @@ Same toy project. All five items were done 21 minutes before the deadline.
 | "Add discovered tasks" offered for a fixed list, which never takes them | Asked only for open-ended runs |
 | Report lacked the start time and gave the wrong mode | `status --json` provides both |
 | A brief gave the hard stop in UTC and the worker thought it had passed | `next --json` provides local times |
+
+## Third check (2026-11-28): the new kickoff
+
+Two tiny runs in a row. The first showed two dialogs (settings, start), the second one dialog offering the saved
+settings. Both tasks were done and verified. Usage went from 6% to 9% for the two.
+
+| Problem | Fix |
+|---|---|
+| The second report was written into the run folder, leaving the old one in the project root | `confirm` archives the old report; the manager writes to `report_path` |
+| The notification did not reach the phone (no Remote Control) | Kickoff and README say so |
+| The profile hard-coded a model name for commit attribution | Each agent uses its own session's line |
+| In a short run the first heartbeat was due after the deadline | `heartbeat_minutes`: a third of the time left, 3 to 30 |

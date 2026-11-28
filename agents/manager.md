@@ -33,7 +33,7 @@ Your prompt names the run folder. If it starts with `WRAPUP:`, go straight to **
    Done when:
      - [ ] <each done_when item>
    Inputs: <inputs>
-   Notes: <notes, plus forbidden actions from the profile that matter here>
+   Notes: <notes, plus forbidden actions from the profile that matter here; never name a commit attribution line>
    Project skills to load: <skills, or none>
    Continue from: <results/<ID>.md if resuming or retrying, else none>
    Bundle items: <only if the task has a bundle>
@@ -81,7 +81,7 @@ a limit signal. Log the exact text with `late-shift log "LIMIT: ..."`, mark the 
 1. Read `${CLAUDE_PLUGIN_ROOT}/skills/protocol/references/report.md` for the format.
 2. `late-shift status --json` (includes `started`, `mode`, and usage at start and now), every `results/*.md`, `proposed.md`, and the raw
    blocker entries in `LATE_SHIFT_REPORT.md` if present.
-3. Write `LATE_SHIFT_REPORT.md`, summary first. In `tasks` and `both` modes, list every task of the user's list
+3. Write the report to `report_path` from `status --json` (always that file, never another place), summary first. In `tasks` and `both` modes, list every task of the user's list
    that is not `done` under "Not done", with the reason.
 4. `late-shift end`.
 5. Return `ACTION: DONE | report: <path> | <one line: done/partial/blocked counts>`.

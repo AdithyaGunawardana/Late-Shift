@@ -96,7 +96,7 @@ You can also edit `.late-shift/control.md` by hand (deadline, limit policy, stop
 
 ### In the morning
 
-Read `LATE_SHIFT_REPORT.md`: a summary first, then blockers, decisions for you, manual checks, proposed tasks, what
+Read `LATE_SHIFT_REPORT.md` (earlier reports are moved into their run folder): a summary first, then blockers, decisions for you, manual checks, proposed tasks, what
 is done, and what is not. Finished work is on task branches, or merged locally if your profile says so. Nothing is
 ever pushed.
 
@@ -119,6 +119,8 @@ what was verified about Claude Code itself.
 
 ## Limits to know about
 
+- A push notification reaches your phone only when Remote Control is connected. Without it you see it in the
+  terminal.
 - Approving something in chat does not grant a tool permission. Anything that would prompt (an install, a
   download) is run or allowed during kickoff, or the task is dropped.
 - Usage numbers are whole percents and the forecast is a straight-line estimate. It keeps a safety margin
