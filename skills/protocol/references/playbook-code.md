@@ -13,7 +13,8 @@
    (confirm by running on the base branch) and do not hide them. A failure that already exists on the base does not
    make your task unfinished: tick the item as "no new failures" with the evidence.
 8. Update the profile's tracking files.
-9. Commit in small focused commits using the profile's message style and attribution line.
+9. Commit in small focused commits using the profile's message style. For attribution use the line your own session
+   gives you (it names the model that did the work), unless the profile says `none`.
 10. If the profile says `merge-local` and every done-when item passed, merge into the integration branch with the
     profile's merge style and delete the task branch. Otherwise leave the branch and say so in the result.
 11. Never push. Never touch the protected branch.

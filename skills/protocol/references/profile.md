@@ -25,7 +25,7 @@ protocol deliberately lacks. Agents treat it as binding.
 - Integration branch: development
 - Branch names: <type>/<short-kebab-name>          (types: feat, fix, refactor, docs, test, chore, perf)
 - Commit messages: <Conventional Commits | "[id] summary" | ...>
-- Attribution line: <e.g. the Co-Authored-By line the session is told to use, or "none">
+- Commit attribution: <"the committing agent's own session line" (default) or "none">   (never write a model name here)
 - When a task is done: leave-branch | merge-local
 - Never push.
 
