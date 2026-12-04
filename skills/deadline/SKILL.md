@@ -2,7 +2,6 @@
 name: deadline
 description: Change the deadline of the current Late-Shift run (extend, shorten or remove it). The strategist re-plans at the next cycle.
 argument-hint: "<new deadline, e.g. 6pm, 23:30, +2h, 2026-11-27 08:00, or none>"
-disable-model-invocation: true
 ---
 
 New deadline: $ARGUMENTS

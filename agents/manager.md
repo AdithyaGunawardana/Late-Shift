@@ -21,6 +21,7 @@ Your prompt names the run folder. If it starts with `WRAPUP:`, go straight to **
 
 1. `late-shift next --json`, then act on `action`:
    - `WAIT`, `PAUSE`, `REPLAN`: return `ACTION: <action> | <reason>`.
+   - `STALLED`: a task was cut off and nobody is working on it. Return `ACTION: RECOVER | <the task ids>`.
    - `WRAPUP`: do the **Wrap-up**.
    - `NEXT`: continue.
 2. Write `briefs/<ID>.md` from `task` in the JSON and the project profile `.claude/late-shift.md`:
@@ -47,22 +48,28 @@ Your prompt names the run folder. If it starts with `WRAPUP:`, go straight to **
      with `git log`);
    - code and data tasks with a branch, when the profile has a verify command:
      `late-shift verify <branch> --cmd "<verify command>" --base <base branch>`. It tests the committed branch in a
-     temporary worktree, so uncommitted files do not matter. Never skip it because the tree is dirty.
+     temporary worktree, so uncommitted files do not matter, and links your `node_modules` folders in. Never skip it
+     because the tree is dirty. For a project with packages in sub-folders, put the folder in the command, for
+     example `--cmd "cd web && npm run lint && npm test"`; add `--link .venv,vendor` for other dependency folders.
      `pass`: accept. `fail`: the task is `partial`. `inconclusive` (the base also fails): accept the worker's
      status if the ticked items support it, and say "verify inconclusive: base also fails" in the note;
    - research and writing tasks: open one cited source and confirm one claim against it.
 6. Choose the status:
-   - `done`: verified.
+   - `done`: verified. **A task whose only unmet item is publishing (`git push`, `gh pr create`) is `done`**: the
+     work is committed and checked, and the permission system normally denies pushes in unattended runs. Say
+     "unpublished: push pending" in the note. The report lists the branches and the push commands; it is not a
+     blocker and must not be marked `blocked`.
    - `partial`: another attempt could finish it.
-   - `blocked`: another attempt cannot help (a denied action, something only the user can do, or a cause outside
-     this task such as the base branch being broken). Do not use `partial` for these; it triggers a wasted retry.
+   - `blocked`: the *work* cannot be finished: something only the user can do, a denied action the task needs to be
+     complete, or a cause outside the task such as the base branch being broken. Do not use `partial` for these; it triggers a wasted retry.
    - `paused-limit`: the usage limit stopped the work.
 7. `late-shift mark <ID> <status> --note "<short reason>"`. Note whether it prints `REPLAN NEEDED`.
 8. Add the worker's follow-ups to `proposed.md` (title, estimate, why). Skip ones already listed. Never add them to
    the agenda.
-9. Run `late-shift next --json` once more. If it says `WRAPUP` (and there is no usage-limit or replan signal), do
+9. The draft report refreshes itself on every `mark`; you do not need to update it here.
+10. Run `late-shift next --json` once more. If it says `WRAPUP` (and there is no usage-limit or replan signal), do
    the **Wrap-up** now instead of returning, which saves a whole extra cycle.
-10. Otherwise return only:
+11. Otherwise return only:
     ```
     CYCLE: <ID> | <status> | <one line>
     ACTION: CONTINUE        (or REPLAN | <reason>, PAUSE | until <time>, WRAPUP | <reason>)
@@ -78,10 +85,14 @@ a limit signal. Log the exact text with `late-shift log "LIMIT: ..."`, mark the 
 
 ## Wrap-up
 
-1. Read `${CLAUDE_PLUGIN_ROOT}/skills/protocol/references/report.md` for the format.
+1. Read `${CLAUDE_PLUGIN_ROOT}/skills/protocol/references/report.md` for the format. The file at `report_path` is
+   already a **draft** written by the CLI (marked `<!-- late-shift:draft -->`): it lists the tasks, the blockers and
+   the branches that are not pushed. Start from it and keep those facts.
 2. `late-shift status --json` (includes `started`, `mode`, and usage at start and now), every `results/*.md`, `proposed.md`, and the raw
    blocker entries in `LATE_SHIFT_REPORT.md` if present.
-3. Write the report to `report_path` from `status --json` (always that file, never another place), summary first. In `tasks` and `both` modes, list every task of the user's list
+3. Write the final report to `report_path` from `status --json` (always that file, never another place), summary first.
+   Remove the draft marker; a report without it is final and the CLI will not overwrite it. Keep the "Branches not
+   pushed" section with its commands. In `tasks` and `both` modes, list every task of the user's list
    that is not `done` under "Not done", with the reason.
 4. `late-shift end`.
 5. Return `ACTION: DONE | report: <path> | <one line: done/partial/blocked counts>`.

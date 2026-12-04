@@ -27,7 +27,9 @@ protocol deliberately lacks. Agents treat it as binding.
 - Commit messages: <Conventional Commits | "[id] summary" | ...>
 - Commit attribution: <"the committing agent's own session line" (default) or "none">   (never write a model name here)
 - When a task is done: leave-branch | merge-local
-- Never push.
+- Publishing (push, pull requests): the user does it. Unattended runs are normally denied `git push` and
+  `gh pr create`; the report lists the branches and the push commands. (Change this only if a permission rule allows
+  pushes.)
 
 ## Allowed and forbidden
 - Forbidden: <installs, global config, deleting data, network uploads, ...>
@@ -54,7 +56,8 @@ Ask at most six questions in one batch, with the detected value as the recommend
 2. Where do tasks come from besides the request? (detected TODO or issue files, "just the request")
 3. What must agents never do here? (default: installs, global config, deleting data, uploads)
 4. Which files must be updated when a task finishes? (default: none)
-5. When a task is done: leave the branch for review, or merge it locally? (default: leave)
+5. When a task is done: leave the branch for review, or merge it locally? (default: leave). Publishing stays with
+   the user unless they say a permission rule allows pushes and pull requests.
 6. Anything agents must know? (quirks, commands that are denied, folders to avoid)
 
 Detect, then show for confirmation instead of asking: the git mode (is it a repo; if not, offer `shadow`), the

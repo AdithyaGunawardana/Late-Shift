@@ -104,6 +104,10 @@ tokens. Everything else stays in `backlog.md`.
 task's code (it depends on it, or the verify command can only pass with it) must set `base_branch` to that task's
 branch and list it in `depends_on`. Name the branches in `notes` so both briefs agree.
 
+**Publishing is not part of done-when.** Never write "pushed" or "PR opened" as a done-when item unless the profile
+says a permission rule allows it. Unattended pushes are normally denied, and the task would be stuck "blocked" though
+the work is finished.
+
 **Achievable done-when:** every item must be able to pass on the task's own branch. If the verify command already
 fails on the base, write "no new failures compared with <base>" instead of "tests pass".
 

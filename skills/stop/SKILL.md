@@ -1,7 +1,6 @@
 ---
 name: stop
 description: Stop the current Late-Shift run gracefully. The running task is saved, then the morning report is written.
-disable-model-invocation: true
 ---
 
 1. Run `node "${CLAUDE_PLUGIN_ROOT}/bin/late-shift.mjs" stop` and show its output.
