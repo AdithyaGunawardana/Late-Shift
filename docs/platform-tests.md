@@ -161,3 +161,22 @@ the root report belonged to the new run. Each commit credited the model that mad
 the heartbeat was every 3 minutes. A Haiku worker miscounted failing tests (11 instead of 5); the dispatcher caught
 it, and the worker is now told to copy the runner's summary line. Push notifications also need mobile push enabled in
 `/config`.
+
+## First real overnight runs (2026-12-03 and 2026-12-04)
+
+Two runs on a real two-package project (a web app and a mobile app), started from the VS Code extension. Together
+they finished 82 tasks, most of them committed on their own local branches, and both stopped at the 5-hour usage limit.
+
+| What happened | Why | Fix in 0.1.1 |
+|---|---|---|
+| Each run ran about 2.5 hours into its 5-hour window, hit the limit, and never resumed | The run was started in plain words, so the kickoff and loop skill (user-only) was never loaded: no heartbeat, no usage data, no start dialog; nothing woke the session after the reset | The start skill can be loaded from plain requests; the heartbeat is required and checked |
+| The main session failed with the same limit error as the manager | The limit blocks every call, so no pause logic can run at that moment | Documented; the wake-up procedure and `late-shift recover` do the recovery afterwards |
+| A task stayed "in progress" and would have blocked the run forever | A cut-off agent never reports | `next` returns STALLED; `recover` puts it back to resume first |
+| No usage data at all | The status-line script does not run in the VS Code extension | `late-shift doctor` says so at kickoff; the policy choice reflects it |
+| Every verification (42 of 42) was "inconclusive" | The temporary checkout had no `node_modules` | Dependency folders are linked in; cleanup removes the links first and a test proves the real folder is untouched |
+| About 20 finished tasks were marked "blocked" | The push and pull-request step was denied by the permission system | Publishing is not part of "done"; the report lists branches and push commands |
+| 42 estimate-drift re-plans, mostly pointless | Running faster than planned re-planned every two tasks | Only when the queue could run dry before the deadline |
+| No report for the night | The run died before wrap-up | A draft report is refreshed after every status change |
+
+Cost: about 92 million input tokens (mostly cached) across both runs; the workers' share was larger than the
+managers'. The first run's limit arrived after about 2.75 hours.

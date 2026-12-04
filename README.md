@@ -35,8 +35,9 @@ Dispatcher (this session) ◄──────┘  runs the loop, owns the hear
 
 ## Requirements
 
-- Claude Code (a recent version with plugin support), run from the **terminal CLI**. The VS Code extension does
-  not run status-line scripts, so the usage forecast has no data there.
+- Claude Code (a recent version with plugin support). Prefer the **terminal CLI**: the VS Code extension does not
+  run status-line scripts, so there the run has no usage data and cannot see the 5-hour limit coming (`late-shift
+  doctor` tells you).
 - Node.js 18 or newer.
 - A Claude Pro, Max or Ultra plan for the usage data (without it, the run still works but cannot stop early for
   the limit).
@@ -62,6 +63,8 @@ claude --plugin-dir /path/to/Late-Shift
 ```
 
 ## Quick start
+
+You can also just ask in plain words ("I'm going to sleep, keep working until 7am"); Claude starts the same kickoff.
 
 ```text
 /late-shift:start work on the open issues until 07:00
@@ -125,8 +128,15 @@ what was verified about Claude Code itself.
   download) is run or allowed during kickoff, or the task is dropped.
 - Usage numbers are whole percents and the forecast is a straight-line estimate. It keeps a safety margin
   (`limit-margin`, default 5%), but a sudden burst can still reach the limit early.
-- What a worker sees when the limit hits has not been observed yet. The agents log the exact text so it can be
-  learned from.
+- **When you hit the 5-hour limit, everything stops** (the main session too), and only something already scheduled
+  can wake it afterwards: Claude Code's own wait-and-continue (`autoContinueAtUsageLimit`) and/or the heartbeat.
+  "Pause and resume" is best effort: it needs the session to stay open, and it has not been proven over a full
+  night. A task that was cut off resumes first (`late-shift recover`). A real night used up the window in about
+  2.5 hours, so plan for the work to stop and restart rather than run straight through.
+- Unattended runs are normally denied `git push` and `gh pr create`. Finished work stays on local branches, and
+  the report lists them with the push commands.
+- The report is always current: a draft is refreshed after every status change, so a run that is cut off still
+  leaves one.
 - One worker runs at a time. Parallel workers in separate worktrees are planned for a later version.
 - Projects without git get a private shadow repository for the same branch and rollback rules (planned; the
   profile already has the setting).

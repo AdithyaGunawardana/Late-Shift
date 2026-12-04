@@ -17,7 +17,8 @@
    gives you (it names the model that did the work), unless the profile says `none`.
 10. If the profile says `merge-local` and every done-when item passed, merge into the integration branch with the
     profile's merge style and delete the task branch. Otherwise leave the branch and say so in the result.
-11. Never push. Never touch the protected branch.
+11. Never push unless the brief says a permission rule allows it, and never touch the protected branch. A denied push
+    or PR is not a failure of your task: leave the commits on the branch and write "unpublished: push pending".
 
 Dependencies: do not install any. If the task needs one that is missing, that is a blocker entry.
 Debugging for more than about 30 minutes without progress: stop, write what you tried and what to try next, and

@@ -61,3 +61,12 @@ test("every file the skills and agents tell the reader to open exists", () => {
   assert.ok(existsSync(join(root, "bin", "late-shift.mjs")));
   assert.ok(existsSync(join(root, "statusline", "usage-tap.mjs")));
 });
+
+test("the run skills can be started from plain words, so the kickoff cannot be bypassed", () => {
+  for (const name of ["start", "status", "deadline", "stop"]) {
+    const fm = frontmatter(join(root, "skills", name, "SKILL.md"));
+    assert.ok(!("disable-model-invocation" in fm), name + ": Claude must be able to load it from a plain request");
+  }
+  const start = frontmatter(join(root, "skills", "start", "SKILL.md"));
+  assert.match(start.description, /while they are away|asleep/i);
+});
