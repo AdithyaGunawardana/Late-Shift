@@ -20,6 +20,18 @@ same way.
 The exact text a nested agent sees has not been observed yet. If you see anything that plausibly means the limit,
 act on it as below and log the exact text with `late-shift log` so it can be learned from.
 
+## What really happens at the limit (seen in real runs)
+
+The limit blocks **every** call, the dispatcher's own included. The manager's agent fails with "You've hit your
+5-hour limit · resets 8:40am", then the main session's next turn fails with the same message. Nobody gets to run
+any pause logic at that moment. Everything depends on what wakes the session afterwards:
+- Claude Code's own wait-and-continue (`autoContinueAtUsageLimit`), and/or
+- the heartbeat (a session schedule), which fires once the session is idle and the limit has reset.
+
+If neither exists, the run just stops. A task that was running is left "in progress"; on wake-up the dispatcher runs
+`late-shift recover` first, which puts it back to resume first. Task status, the log and a draft report are
+always on disk, so nothing is lost; the run is only late.
+
 ## Worker, on a signal
 
 1. Stop starting new steps.

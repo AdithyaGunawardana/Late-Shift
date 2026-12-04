@@ -34,6 +34,10 @@ node "${CLAUDE_PLUGIN_ROOT}/bin/late-shift.mjs" <command>
 **Commit attribution:** use the attribution line your own session gives you, because it names the model that did
 the work. Ignore a model name written in the profile or the brief.
 
+**Publishing:** do not push or open pull requests unless your brief says the permission rule allows it. If a push
+or PR is denied, do not retry it: finish the task, leave the branch committed, and write "unpublished: push pending"
+in the result. That is not a blocker.
+
 ## Before you return: the self-check
 
 Re-read the brief's done-when list. For each item, find the evidence (file, command output, commit) and tick it in

@@ -18,6 +18,11 @@ node "${CLAUDE_PLUGIN_ROOT}/bin/late-shift.mjs" <command>
 
 Below, `late-shift` means that whole command. Run `late-shift help` for the list. Run it from the project root.
 
+## Starting a run
+
+If you are the main session and the user asks for unattended work in any words, load the skill `late-shift:start`
+and follow it exactly. Do not improvise the kickoff, the heartbeat or the loop from this file.
+
 ## Roles
 
 | Role | Model | Runs | Owns |
@@ -45,7 +50,7 @@ Only the strategist plans. The manager never reorders or adds tasks; when realit
 | `runs/<id>/proposed.md` | manager | follow-up tasks proposed for the user |
 | `runs/<id>/scratch/<ID>/` | worker | temporary files for that task |
 | `.claude/late-shift.md` | user | the project profile. Binding for every role |
-| `LATE_SHIFT_REPORT.md` | manager | the morning report (`references/report.md`) |
+| `LATE_SHIFT_REPORT.md` | CLI (draft), manager (final) | the morning report (`references/report.md`) |
 
 ## Rules for unattended work
 
